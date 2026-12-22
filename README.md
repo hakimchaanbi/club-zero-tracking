@@ -96,32 +96,32 @@ At 17.6 s he reaches his top speed for the clip, 7.7 m/s. At **22.24 s** he **br
 
 ## 4. Decision log
 
-**What I did first, and why.**
-- I plotted raw speed per track before computing anything. The brief said "the tracker is not perfect", and every result depends on positions. A 131 m/s point, a 0.7 s hole and two players "bouncing off" each other were visible in minutes.
-- I fixed those before counting anything, because acceleration (the second derivative) amplifies every position error.
-- Then I measured the jitter (7 cm) and *simulated* its effect to choose the smoothing window. I did this instead of picking a window by eye, which would have quietly created or removed events.
+**First, and why.**
+- I checked the raw speed of every track before computing anything, because every result depends on the positions. A 131 m/s point, a 0.7 s hole and two players "bouncing off" each other showed up in minutes.
+- I fixed those first, because acceleration amplifies every position error.
+- I measured the jitter (7 cm) and *simulated* its effect to choose the smoothing window, instead of choosing it by eye.
 
-**Choices I made.**
-- The threshold is 3 m/s², a common hard-acceleration threshold in GPS and tracking work.
-- The minimum duration is 0.2 s, not 0.5 s: decelerations here are short, and 0.5 s deleted almost all of them.
-- I report the count ranges rather than pretending the numbers are exact.
-- I flagged T07 rather than the numerically larger T03 event. T07's event is cleaner, and it matches the injury mechanism in the club's own register, so it is the one the board can act on.
+**Choices.**
+- 3 m/s² for "hard", the common threshold in football tracking studies.
+- A 0.2 s minimum duration, because slow-downs here are short and 0.5 s deleted almost all of them.
+- Counts reported as ranges, not as exact numbers.
+- T07 flagged over the larger T03 number, because T07's event is cleaner and matches his injury history.
 
-**What I left out.**
-- **Matching the tracks to the video:** we have no video of this exact session.
-- **Lateral (sideways) acceleration and change-of-direction load:** I used heading change only to score risk.
-- **Metabolic power and fatigue models.**
-- **Cases 2–5 in `output_formats.json`** (tennis, rugby, basketball, running): no data was provided for them.
+**Re-checks.** I then re-checked my own claims. One was wrong: T11's bad points do not land on T10. Two were too strong: "fatigue" and "the classic mechanism". I fixed all three, and added tests for the T03/T10 crossing and for T07's movement after braking.
 
-**What I would do next.**
-1. **Ask the club for the session's video**, and check the 3 doubtful moments on it: 15.0 s, 17.0 s and 19.0 s. The Mixkit clips are different games, so they can't be used for this.
-2. **Track this over weeks, not 25 s.** For T07, follow high-speed running, the number of hard slow-downs, and the acute:chronic ratio (last week vs the 4-week average), and compare them with his pre-injury baseline.
-3. **For the board, as a plan rather than a list:**
-   - a hamstring return-to-play rule: back only when sprint and braking exposure reach the pre-injury level, as a gradual build;
-   - Nordic hamstring exercises for the football squad;
-   - a weekly flag when anyone's hard-braking count jumps more than 30%.
-   - Football has the most entries on the register (14 of 41), so this is where a tracking-based approach pays off first.
-4. **Make the tracker part reliable:** a confidence score per track, with automatic swap and glitch detection before any metric reaches a coach.
+**Left out.**
+- Video checks (no footage of this session).
+- Sideways (turning) load and fatigue models.
+- Cases 2–5 (no data provided).
+
+**Next.**
+1. Get the session's video and check 15.0 s, 17.0 s and 19.0 s.
+2. Track load over weeks; for T07, compare with his pre-injury level.
+3. **Plan for the board:**
+   - a return-to-play rule for hamstring injuries, based on sprint and braking exposure;
+   - Nordic hamstring exercises for the football squad, which has the most injuries on the register (14 of 41);
+   - a weekly alert when a player's hard-braking count jumps sharply (e.g. by 30%).
+4. Check the tracker's quality automatically before any number reaches a coach.
 
 ## 5. Score guess and AI use
 
