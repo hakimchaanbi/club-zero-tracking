@@ -1,0 +1,6 @@
+kind,id_a,id_b,time_s,frame_before,frame_after,dist_px,box_h
+handover,39.0,45.0,3.17,74,76,105,214
+handover,1.0,46.0,3.212,71,77,109,389
+handover,46.0,55.0,3.962,94,95,130,197
+handover,56.0,60.0,4.671,110,112,53,194
+handover,45.0,63.0,4.88,115,117,132,155

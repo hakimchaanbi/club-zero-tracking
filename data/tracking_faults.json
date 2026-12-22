@@ -1,0 +1,123 @@
+{
+  "gaps": [
+    {
+      "track": "T04",
+      "first_frame": 150,
+      "last_frame": 167,
+      "n_frames": 18
+    }
+  ],
+  "id_swaps": [
+    {
+      "tracks": [
+        "T07",
+        "T09"
+      ],
+      "closest_frame": 475,
+      "closest_m": 0.19,
+      "keep_err_m": 9.96,
+      "swap_err_m": 1.54,
+      "swap_from_frame": 475
+    }
+  ],
+  "crossings_checked": [
+    {
+      "tracks": [
+        "T01",
+        "T04"
+      ],
+      "closest_frame": 313,
+      "closest_m": 0.14,
+      "keep_err_m": 0.57,
+      "swap_err_m": 2.91
+    },
+    {
+      "tracks": [
+        "T01",
+        "T04"
+      ],
+      "closest_frame": 321,
+      "closest_m": 0.91,
+      "keep_err_m": 0.27,
+      "swap_err_m": 4.38
+    },
+    {
+      "tracks": [
+        "T03",
+        "T10"
+      ],
+      "closest_frame": 426,
+      "closest_m": 0.28,
+      "keep_err_m": 3.0,
+      "swap_err_m": 3.69
+    },
+    {
+      "tracks": [
+        "T04",
+        "T06"
+      ],
+      "closest_frame": 390,
+      "closest_m": 0.96,
+      "keep_err_m": 0.52,
+      "swap_err_m": 2.34
+    },
+    {
+      "tracks": [
+        "T04",
+        "T06"
+      ],
+      "closest_frame": 393,
+      "closest_m": 0.77,
+      "keep_err_m": 0.41,
+      "swap_err_m": 3.35
+    },
+    {
+      "tracks": [
+        "T07",
+        "T09"
+      ],
+      "closest_frame": 475,
+      "closest_m": 0.19,
+      "keep_err_m": 9.96,
+      "swap_err_m": 1.54
+    },
+    {
+      "tracks": [
+        "T10",
+        "T11"
+      ],
+      "closest_frame": 380,
+      "closest_m": 0.46,
+      "keep_err_m": 4.91,
+      "swap_err_m": 6.14
+    }
+  ],
+  "glitches": [
+    {
+      "track": "T11",
+      "first_frame": 374,
+      "last_frame": 385,
+      "max_jump_m": 2.74,
+      "max_raw_speed_ms": 131.0
+    }
+  ],
+  "left_empty": [],
+  "jitter_std_m": {
+    "T01": 0.071,
+    "T02": 0.071,
+    "T03": 0.074,
+    "T04": 0.07,
+    "T05": 0.071,
+    "T06": 0.073,
+    "T07": 0.069,
+    "T08": 0.069,
+    "T09": 0.07,
+    "T10": 0.069,
+    "T11": 0.071,
+    "T12": 0.069
+  },
+  "max_raw_step_speed_ms": {
+    "before": 131.0,
+    "after": 15.7
+  }
+}

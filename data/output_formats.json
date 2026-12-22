@@ -1,0 +1,85 @@
+{
+  "case_1_football": {
+    "data": "club_zero_football_tracks.csv",
+    "fps": 25,
+    "players": [
+      {
+        "id": "T07",
+        "hard_speed_ups": 4,
+        "hard_slow_downs": 3,
+        "risky_moves": [
+          {
+            "time_s": 12.4,
+            "what": "sharp cut on a planted right leg"
+          }
+        ]
+      }
+    ],
+    "tracking_fails": [
+      "T07 and T09 swap IDs when they cross"
+    ]
+  },
+  "case_2_tennis": {
+    "data": "club_zero_tennis_keypoints.csv",
+    "fps": 60,
+    "strokes": [
+      {
+        "time_s": 3.2,
+        "type": "serve"
+      },
+      {
+        "time_s": 6.85,
+        "type": "forehand"
+      }
+    ],
+    "risky": [
+      {
+        "time_s": 3.2,
+        "joint": "elbow",
+        "why": "elbow drops below the shoulder line at contact"
+      }
+    ]
+  },
+  "case_3_rugby": {
+    "data": "club_zero_rugby_boxes.csv",
+    "fps": 25,
+    "contacts": [
+      {
+        "time_s": 4.1,
+        "type": "tackle",
+        "players": [
+          "P3",
+          "P11"
+        ]
+      }
+    ],
+    "exposure": [
+      {
+        "id": "P3",
+        "tackles": 2,
+        "rucks": 1,
+        "scrums": 0
+      }
+    ]
+  },
+  "case_4_basketball": {
+    "data": "club_zero_basketball_keypoints.csv",
+    "fps": 30,
+    "jumps": [
+      {
+        "id": "P5",
+        "time_s": 7.4,
+        "landing": "risky",
+        "why": "lands with straight knees"
+      }
+    ]
+  },
+  "case_5_running": {
+    "cadence_spm": 0,
+    "contact_ms": {
+      "left": 0,
+      "right": 0
+    },
+    "method": "describe your method"
+  }
+}

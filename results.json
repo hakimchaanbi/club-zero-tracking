@@ -1,0 +1,130 @@
+{
+  "case_1_football": {
+    "data": "club_zero_football_tracks.csv",
+    "fps": 25,
+    "method": "IDs repaired, glitch removed, gap filled (src/clean_tracks.py); Savitzky-Golay smoothing 17 frames (0.68 s); along-path acceleration; hard = |a| >= 3.0 m/s2 for >= 0.2 s; tracker-noise floor 1.7 m/s2; first/last 8 frames ignored",
+    "players": [
+      {
+        "id": "T01",
+        "hard_speed_ups": 4,
+        "hard_slow_downs": 2,
+        "max_speed_ms": 6.7,
+        "distance_m": 74.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T02",
+        "hard_speed_ups": 1,
+        "hard_slow_downs": 0,
+        "max_speed_ms": 6.0,
+        "distance_m": 58.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T03",
+        "hard_speed_ups": 2,
+        "hard_slow_downs": 1,
+        "max_speed_ms": 6.8,
+        "distance_m": 73.0,
+        "risky_moves": [
+          {
+            "time_s": 17.12,
+            "what": "hairpin cut at the touchline: ~6.1 m/s into a 105 deg turn, smoothed braking peak -11.73 m/s2 (largest in the clip; knee/ankle load)",
+            "confidence": "low-medium: happens 0.1 s after T03 passes 0.3 m from T10, and smoothing exaggerates braking in sharp turns - the size of the peak is uncertain"
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "hard_speed_ups": 3,
+        "hard_slow_downs": 0,
+        "max_speed_ms": 7.1,
+        "distance_m": 86.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T05",
+        "hard_speed_ups": 2,
+        "hard_slow_downs": 1,
+        "max_speed_ms": 4.9,
+        "distance_m": 42.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T06",
+        "hard_speed_ups": 2,
+        "hard_slow_downs": 1,
+        "max_speed_ms": 6.9,
+        "distance_m": 74.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T07",
+        "hard_speed_ups": 4,
+        "hard_slow_downs": 4,
+        "max_speed_ms": 7.7,
+        "distance_m": 94.0,
+        "risky_moves": [
+          {
+            "time_s": 22.24,
+            "what": "hard braking at the end of a sprint: 6.2 -> 1.1 m/s, peak -6.71 m/s2 for 0.72 s, 51 deg turn, 4.6 s after his 7.7 m/s top-speed run (peak at 17.6 s, his fastest of the clip). Late, fatigued, eccentric braking loads the hamstrings - the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', #39 re-injury).",
+            "confidence": "medium-high: clean track at this moment; this event sits after the T07/T09 swap, so it is only attributed to T07 once the swap is fixed"
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "hard_speed_ups": 1,
+        "hard_slow_downs": 2,
+        "max_speed_ms": 8.2,
+        "distance_m": 81.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T09",
+        "hard_speed_ups": 3,
+        "hard_slow_downs": 2,
+        "max_speed_ms": 7.7,
+        "distance_m": 94.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T10",
+        "hard_speed_ups": 2,
+        "hard_slow_downs": 0,
+        "max_speed_ms": 5.8,
+        "distance_m": 59.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T11",
+        "hard_speed_ups": 3,
+        "hard_slow_downs": 2,
+        "max_speed_ms": 6.7,
+        "distance_m": 73.0,
+        "risky_moves": []
+      },
+      {
+        "id": "T12",
+        "hard_speed_ups": 2,
+        "hard_slow_downs": 0,
+        "max_speed_ms": 6.6,
+        "distance_m": 74.0,
+        "risky_moves": []
+      }
+    ],
+    "flagged_risky_move": {
+      "id": "T07",
+      "time_s": 22.24,
+      "what": "hard braking at the end of a sprint: 6.2 -> 1.1 m/s, peak -6.71 m/s2 for 0.72 s, 51 deg turn, 4.6 s after his 7.7 m/s top-speed run (peak at 17.6 s, his fastest of the clip). Late, fatigued, eccentric braking loads the hamstrings - the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', #39 re-injury).",
+      "confidence": "medium-high: clean track at this moment; this event sits after the T07/T09 swap, so it is only attributed to T07 once the swap is fixed"
+    },
+    "tracking_fails": [
+      "T07 and T09 swap IDs when they cross at 19.00 s (frame 475, 0.19 m apart): both tracks 'reverse' 180 deg in one frame; a constant-velocity prediction fits the swapped IDs 6x better (1.54 m vs 9.96 m error). Fixed by swapping the IDs back from that frame.",
+      "T11 glitch 14.96-15.40 s (frames 374-385): points jump up to 2.74 m off the path, raw speed 131.0 m/s (impossible), while T10 is 0.5 m away - the detector mixes the two players. Removed and interpolated.",
+      "T04 lost for 18 frames (6.00-6.68 s): no rows in the export. Filled with a smooth (PCHIP) curve; the 5.2 m covered gives a plausible 7 m/s, but the exact path and any speed change in that 0.7 s are unknown.",
+      "Jitter on every track: about 7 cm noise per axis per frame. Raw frame-to-frame speed swings 2-11 m/s for a player jogging at 5 m/s; differentiating raw positions twice gives hundreds of fake 'hard accelerations'.",
+      "Low confidence (not fixed): T03 and T10 pass 0.3 m apart at 17.0 s, right before T03's sharp turn. IDs look consistent (swap test inconclusive: 3.0 vs 3.7 m), but this is where I'd check the video."
+    ]
+  }
+}

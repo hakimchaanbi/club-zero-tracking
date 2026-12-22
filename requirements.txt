@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+matplotlib
+# only for try_it_for_real.py / make_screenshot.py:
+ultralytics
+opencv-python
