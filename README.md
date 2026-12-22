@@ -5,7 +5,7 @@
 | Deliverable | File |
 |---|---|
 | Results in the requested JSON format | [`results.json`](results.json) |
-| Code | [`src/clean_tracks.py`](src/clean_tracks.py), [`src/kinematics.py`](src/kinematics.py), [`src/try_it_for_real.py`](src/try_it_for_real.py), [`src/make_screenshot.py`](src/make_screenshot.py) |
+| Code | [`src/clean_tracks.py`](src/clean_tracks.py), [`src/kinematics.py`](src/kinematics.py), [`src/check_t03_t10.py`](src/check_t03_t10.py), [`src/try_it_for_real.py`](src/try_it_for_real.py), [`src/make_screenshot.py`](src/make_screenshot.py) |
 | Spot the mistakes | [`spot_the_mistakes.md`](spot_the_mistakes.md) |
 | Try it for real | [`try_it_for_real.md`](try_it_for_real.md) |
 | Evidence plots | [`figures/`](figures) |
@@ -30,10 +30,10 @@ python src/make_screenshot.py <43481 clip.mp4> tracker_out/play-between-two-team
 | # | Failure | When | How I noticed | What I did |
 |---|---|---|---|---|
 | 1 | **T07 and T09 swap IDs** | 19.0 s (frame 475) | The two players come within 0.19 m, and *both* tracks then "reverse" by 180° in one frame. A constant-velocity prediction matches the swapped IDs 6× better (1.5 m vs 10.0 m error). | Swapped the IDs back from frame 475. The frame is chosen as the smoothest join. |
-| 2 | **T11 glitch** (the detector mixes two players) | 15.0–15.4 s (frames 374–385) | Raw speed reaches **131 m/s**. Points sit up to 2.7 m off a 9-frame median path, while T10 is 0.5 m away. | Removed those 12 frames and refilled them by interpolation. |
+| 2 | **T11 glitch** (the position becomes random noise for 0.5 s) | 15.0–15.4 s (frames 374–385) | Raw speed reaches **131 m/s**. Points scatter 2–3 m around T11's own path in every direction. They do **not** land on T10: T10 is 2–4 m from most of them and is close (0.46 m) only at frame 380. T10 blocking the view is a possible cause, not a proven one. | Removed those 12 frames and refilled them by interpolation. |
 | 3 | **T04 lost** | 6.0–6.7 s (frames 150–167) | 18 frames have no rows in the export. | Filled with a smooth curve (PCHIP). The 5.2 m covered gives a plausible 7 m/s, but what happened inside the gap is unknown. |
 | 4 | **Jitter on every track** | whole clip | Taking the second difference of position shows noise of about **7 cm per axis per frame**. Raw frame-to-frame speed swings between 2 and 11 m/s for a player jogging at 5 m/s. | Smoothed before differentiating (see 2). |
-| ? | T03 and T10 cross 0.3 m apart (**unsure**) | 17.0 s | The swap test is inconclusive (3.0 vs 3.7 m error). T03 makes a hairpin turn right after the crossing. | Kept the IDs. **This is the first moment I would check on video.** |
+| ? | T03 and T10 cross 0.3 m apart (**probably no swap, medium confidence**) | 17.0 s | The prediction test leans slightly toward "kept" (3.0 vs 3.7 m error). A second test ([`check_t03_t10.py`](src/check_t03_t10.py)) measures the movement each story would require: "labels kept" needs **30% less total effort** than the best possible swap. T03's hairpin turn peaks at 24.7 m/s², similar to other players' sharp turns with nobody nearby (T04 27.8, T05 24.7). So the turn is not a sign of a swap. | Kept the IDs. There is no video of this session, so this cannot be confirmed; it would be the first moment to check if footage existed. |
 
 The checks are automatic, not hand-picked. [`clean_tracks.py`](src/clean_tracks.py) tests **every** pair of players that comes within 1 m (7 crossings) and only swaps where the evidence is strong. For example, T01 and T04 cross at 0.14 m, the swap test says to keep the IDs, and they are kept. After cleaning, the fastest frame-to-frame step drops from 131 m/s to 15.7 m/s; what is left is jitter, which smoothing removes. The smoothed top speed in the clip is 8.2 m/s.
 
@@ -110,7 +110,7 @@ At 17.6 s he reaches his top speed for the clip, 7.7 m/s. At **22.24 s** he **br
 - **Cases 2–5 in `output_formats.json`** (tennis, rugby, basketball, running): no data was provided for them.
 
 **What I would do next.**
-1. **Check the 3 doubtful moments on video:** 15.0 s, 17.0 s and 19.0 s.
+1. **Ask the club for the session's video**, and check the 3 doubtful moments on it: 15.0 s, 17.0 s and 19.0 s. The Mixkit clips are different games, so they can't be used for this.
 2. **Track this over weeks, not 25 s.** For T07, follow high-speed running, the number of hard slow-downs, and the acute:chronic ratio (last week vs the 4-week average), and compare them with his pre-injury baseline.
 3. **For the board, as a plan rather than a list:**
    - a hamstring return-to-play rule: back only when sprint and braking exposure reach the pre-injury level, as a gradual build;

@@ -241,15 +241,19 @@ def main():
             f"({sw['swap_err_m']} m vs {sw['keep_err_m']} m error). Fixed by swapping the IDs back from that frame.",
             f"T11 glitch {gl['first_frame'] / FPS:.2f}-{gl['last_frame'] / FPS:.2f} s (frames {gl['first_frame']}-{gl['last_frame']}): "
             f"points jump up to {gl['max_jump_m']} m off the path, raw speed {gl['max_raw_speed_ms']} m/s (impossible), "
-            "while T10 is 0.5 m away - the detector mixes the two players. Removed and interpolated.",
+            "scattered randomly around T11's own path (not onto another player: T10 is 2-4 m from most bad "
+            "points, 0.46 m only at frame 380, so occlusion by T10 is possible but unproven). "
+            "Removed and interpolated.",
             f"T04 lost for {gp['n_frames']} frames ({gp['first_frame'] / FPS:.2f}-{gp['last_frame'] / FPS:.2f} s): no rows in the "
             "export. Filled with a smooth (PCHIP) curve; the 5.2 m covered gives a plausible 7 m/s, but the exact "
             "path and any speed change in that 0.7 s are unknown.",
             f"Jitter on every track: about {np.mean(list(faults['jitter_std_m'].values())) * 100:.0f} cm noise per axis "
             "per frame. Raw frame-to-frame speed swings 2-11 m/s for a player jogging at 5 m/s; differentiating "
             "raw positions twice gives hundreds of fake 'hard accelerations'.",
-            "Low confidence (not fixed): T03 and T10 pass 0.3 m apart at 17.0 s, right before T03's sharp turn. "
-            "IDs look consistent (swap test inconclusive: 3.0 vs 3.7 m), but this is where I'd check the video.",
+            "Uncertain (not changed): T03 and T10 pass 0.3 m apart at 17.0 s, right before T03's sharp turn. "
+            "Probably no swap: keeping the labels needs 30% less total acceleration than the best swap "
+            "(src/check_t03_t10.py), and the turn's peak is similar to other players' turns. Medium confidence; "
+            "no video of this session to confirm.",
         ],
     }}
     (ROOT / "results.json").write_text(json.dumps(result, indent=2))
