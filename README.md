@@ -78,13 +78,17 @@ The "range" column comes from rerunning with windows of 13, 17 and 25 frames and
 At 17.6 s he reaches his top speed for the clip, 7.7 m/s. At **22.24 s** he **brakes from 6.2 to 1.1 m/s**, with a peak of **−6.7 m/s² sustained for 0.7 s**, while curving about 50°. See [`figures/05_risky_T07.png`](figures/05_risky_T07.png).
 
 **Why it is risky:**
-- Hard braking after a sprint is an *eccentric* load on the hamstrings: they act as brakes on the swinging leg. This is the classic hamstring-strain mechanism.
-- It comes near the end of the drill, when fatigue is highest.
+- Hamstring strains happen mostly during sprinting and hard braking. This moment combines both: his fastest run of the clip, followed by the **biggest speed drop (5.1 m/s)** and the **longest hard braking (0.72 s)** of any player.
+- It comes right after his longest, fastest run, so the muscle has just been working hard. (We can't claim fatigue: we don't know where these 25 s fall in the whole session.)
 - It is in a player with **two right-hamstring strains in 6 weeks**. Entry #31 is literally "sprint, end of session", and entry #39 is a re-injury that the register itself questions as "came back too early?".
 
 **Confidence: medium-high.** The track is clean at that moment, and the braking is smooth and sustained over 0.7 s, not a one-frame spike.
 - **What I can't tell:** which leg was planted or how the hamstring was actually loaded. Positions from a 2D tracker carry no joint information.
 - This event is attributed to T07 **only after the swap is fixed**.
+
+**Why T07 and not the top of my own score.** The script scores every hard slow-down as peak braking × entry speed × turning ([`data/risky_candidates.csv`](data/risky_candidates.csv)). On that score **T07 ranks only 6th of 15**. The score rewards *turning*, which is mainly a knee and ankle risk. The players ranked 2–5 (T08, T05, T01, T11) turn sharply but at only 2.8–5.2 m/s and lose just 2.3–2.9 m/s of speed. For the **hamstring**, the speed lost and how long the braking lasts matter more, and on both T07's event is first. It also matches the injury the register points to. The choice is a judgement, and this is the reasoning behind it.
+
+**Did anything change after the braking?** In the 1.9 s left before the clip ends, T07 never stops (slowest 1.1 m/s). He moves at 1.85 m/s on average, close to his usual easy jog (2.2 m/s) and in the middle of his teammates at the same moment (1.4–3.8 m/s). He is speeding up again at the very end. So there is **no sign of an injury**, but 1.9 s is too short to be sure. A limp or a guarded stride would not show in centre-of-body positions with 7 cm of noise.
 
 **Runner-up (lower confidence):** T03 at 17.1 s makes a hairpin cut at the touchline at about 6 m/s, turning about 105°. Its smoothed braking peak of −11.7 m/s² is the largest in the clip, which mainly means knee and ankle load. I trust the number less for two reasons:
 - Smoothing through a sharp turn cuts the corner, which exaggerates the braking.

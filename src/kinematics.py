@@ -197,6 +197,15 @@ def main():
     t03 = risky.iloc[0]
     plot_risky(X, Y, speed, acc, t03)
 
+    # --- did T07 move differently after the braking? (possible sign of injury)
+    tt = speed.index / FPS
+    after = (tt >= t07.time_s + 0.56) & (tt <= (len(speed) - EDGE) / FPS)
+    calm = (acc["T07"].abs() < 1) & (speed["T07"] < 4) & (tt < t07.time_s - 0.3)
+    print(f"\nT07 after braking ({after.sum() / FPS:.1f} s of data): mean {speed['T07'][after].mean():.2f} m/s, "
+          f"min {speed['T07'][after].min():.2f}; his usual easy jog {speed['T07'][calm].median():.2f} m/s; "
+          f"teammates same window {speed[after].drop(columns='T07').mean().min():.2f}-"
+          f"{speed[after].drop(columns='T07').mean().max():.2f} m/s")
+
     faults = json.loads((DATA / "tracking_faults.json").read_text())
     sw = faults["id_swaps"][0]; gl = faults["glitches"][0]; gp = faults["gaps"][0]
     sprint = speed["T07"].iloc[int(t07.peak_frame) - 200:int(t07.peak_frame)]
@@ -207,8 +216,12 @@ def main():
                      f"peak {t07.peak_acc_ms2} m/s2 for {t07.duration_s} s, {t07.turn_deg} deg turn, "
                      f"{t07.time_s - sprint.idxmax() / FPS:.1f} s after his {sprint.max():.1f} m/s top-speed run "
                      f"(peak at {sprint.idxmax() / FPS:.1f} s, his fastest of the clip). "
-                     "Late, fatigued, eccentric braking loads the hamstrings - the same pattern as his two "
-                     "right-hamstring strains (register #31 'sprint, end of session', #39 re-injury)."),
+                     "Biggest speed drop and longest hard braking of any player, straight after his sprint: "
+                     "hamstring strains happen mostly in sprinting and hard braking, and this combines both - "
+                     "the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', "
+                     "#39 re-injury). Ranks 6th on the turn-weighted score (a knee/ankle measure); chosen for "
+                     "hamstring relevance. After it he keeps moving at ~1.85 m/s (normal jog), so no visible "
+                     "sign of injury in the 1.9 s left, though that is too short to judge."),
             "confidence": "medium-high: clean track at this moment; this event sits after the T07/T09 swap, "
                           "so it is only attributed to T07 once the swap is fixed",
         }],

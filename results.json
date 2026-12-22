@@ -67,7 +67,7 @@
         "risky_moves": [
           {
             "time_s": 22.24,
-            "what": "hard braking at the end of a sprint: 6.2 -> 1.1 m/s, peak -6.71 m/s2 for 0.72 s, 51 deg turn, 4.6 s after his 7.7 m/s top-speed run (peak at 17.6 s, his fastest of the clip). Late, fatigued, eccentric braking loads the hamstrings - the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', #39 re-injury).",
+            "what": "hard braking at the end of a sprint: 6.2 -> 1.1 m/s, peak -6.71 m/s2 for 0.72 s, 51 deg turn, 4.6 s after his 7.7 m/s top-speed run (peak at 17.6 s, his fastest of the clip). Biggest speed drop and longest hard braking of any player, straight after his sprint: hamstring strains happen mostly in sprinting and hard braking, and this combines both - the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', #39 re-injury). Ranks 6th on the turn-weighted score (a knee/ankle measure); chosen for hamstring relevance. After it he keeps moving at ~1.85 m/s (normal jog), so no visible sign of injury in the 1.9 s left, though that is too short to judge.",
             "confidence": "medium-high: clean track at this moment; this event sits after the T07/T09 swap, so it is only attributed to T07 once the swap is fixed"
           }
         ]
@@ -116,7 +116,7 @@
     "flagged_risky_move": {
       "id": "T07",
       "time_s": 22.24,
-      "what": "hard braking at the end of a sprint: 6.2 -> 1.1 m/s, peak -6.71 m/s2 for 0.72 s, 51 deg turn, 4.6 s after his 7.7 m/s top-speed run (peak at 17.6 s, his fastest of the clip). Late, fatigued, eccentric braking loads the hamstrings - the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', #39 re-injury).",
+      "what": "hard braking at the end of a sprint: 6.2 -> 1.1 m/s, peak -6.71 m/s2 for 0.72 s, 51 deg turn, 4.6 s after his 7.7 m/s top-speed run (peak at 17.6 s, his fastest of the clip). Biggest speed drop and longest hard braking of any player, straight after his sprint: hamstring strains happen mostly in sprinting and hard braking, and this combines both - the same pattern as his two right-hamstring strains (register #31 'sprint, end of session', #39 re-injury). Ranks 6th on the turn-weighted score (a knee/ankle measure); chosen for hamstring relevance. After it he keeps moving at ~1.85 m/s (normal jog), so no visible sign of injury in the 1.9 s left, though that is too short to judge.",
       "confidence": "medium-high: clean track at this moment; this event sits after the T07/T09 swap, so it is only attributed to T07 once the swap is fixed"
     },
     "tracking_fails": [
