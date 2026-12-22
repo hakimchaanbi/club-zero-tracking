@@ -45,5 +45,9 @@ I found 4 clear mistakes and 1 smaller one.
 - **Why it's wrong:** we already receive tracks in metres. Running a detector and tracker again adds new errors (points 1–4) and does not answer the question.
 - **Fix:** start from the given tracks. Use video of the session (if the club has it) only to **check** the doubtful moments, such as the crossings at 15.0 s, 17.0 s and 19.0 s.
 
+## Extra note: "track players", but YOLO finds every *person*
+- **Why it's a problem:** YOLOv8's "person" class also detects the **referee, coaches, substitutes and spectators** near the pitch. The answer never says how to keep only the players, so their movements would be counted too.
+- **Fix:** keep only boxes inside the pitch lines (after the homography). Separate players from referees by shirt colour or a small classifier, and map track IDs to the squad list.
+
 ## Corrected answer, in short
-> Start from player positions in pitch metres: the given tracks, or detections mapped through a per-frame homography that removes camera motion. Fix ID swaps, gaps and jumps first, and count per player, not per tracker ID. Smooth the positions (about 0.5–0.7 s window), compute speed in m/s and its rate of change in m/s², and count a hard speed-up or slow-down each time |a| stays ≥ 3 m/s² for a minimum time. Check that the result does not depend heavily on the smoothing and threshold choices.
+> Start from player positions in pitch metres: the given tracks, or detections mapped through a per-frame homography that removes camera motion. Keep only the players (not referees or people beside the pitch). Fix ID swaps, gaps and jumps first, and count per player, not per tracker ID. Smooth the positions (about 0.5–0.7 s window), compute speed in m/s and its rate of change in m/s², and count a hard speed-up or slow-down each time |a| stays ≥ 3 m/s² for a minimum time. Check that the result does not depend heavily on the smoothing and threshold choices.
